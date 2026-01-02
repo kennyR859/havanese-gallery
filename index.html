@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ComfyUI Gallery - Havanese Puppy</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #2d1b00 0%, #4a3728 50%, #2d1b00 100%);
+            min-height: 100vh;
+            padding: 40px 20px;
+            color: #fff;
+        }
+        h1 {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            text-shadow: 0 0 30px rgba(255, 200, 100, 0.6);
+            background: linear-gradient(90deg, #ffd700, #ffb347, #ffd700);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .info {
+            text-align: center;
+            background: rgba(255,255,255,0.08);
+            padding: 20px 30px;
+            border-radius: 15px;
+            margin: 0 auto 30px;
+            max-width: 700px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,200,100,0.2);
+        }
+        .info p { margin: 5px 0; font-size: 0.9rem; opacity: 0.9; }
+        .info .path {
+            font-size: 0.75rem;
+            opacity: 0.6;
+            word-break: break-all;
+            margin-top: 12px;
+            padding-top: 12px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+        }
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(400px, 1fr));
+            gap: 25px;
+            max-width: 1600px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        .gallery-item {
+            background: rgba(0,0,0,0.4);
+            border-radius: 15px;
+            overflow: hidden;
+            cursor: pointer;
+            transition: transform 0.3s, box-shadow 0.3s;
+            border: 1px solid rgba(255,200,100,0.2);
+        }
+        .gallery-item:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: 0 20px 50px rgba(255, 200, 100, 0.3);
+        }
+        .gallery-item img {
+            width: 100%;
+            height: 400px;
+            object-fit: cover;
+            display: block;
+        }
+        .gallery-item .caption {
+            padding: 15px;
+            font-size: 0.85rem;
+            opacity: 0.8;
+            text-align: center;
+        }
+        .lightbox {
+            display: none;
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: rgba(0,0,0,0.97);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+        }
+        .lightbox.active { display: flex; }
+        .lightbox img {
+            max-width: 92%;
+            max-height: 85vh;
+            border-radius: 12px;
+            box-shadow: 0 0 60px rgba(255, 200, 100, 0.4);
+        }
+        .lightbox .close {
+            position: absolute;
+            top: 20px; right: 30px;
+            font-size: 3rem;
+            color: #fff;
+            cursor: pointer;
+            opacity: 0.7;
+            transition: opacity 0.3s;
+        }
+        .lightbox .close:hover { opacity: 1; }
+        .lightbox .nav {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 3.5rem;
+            color: #fff;
+            cursor: pointer;
+            opacity: 0.6;
+            padding: 25px;
+            transition: opacity 0.3s;
+        }
+        .lightbox .nav:hover { opacity: 1; }
+        .lightbox .prev { left: 20px; }
+        .lightbox .next { right: 20px; }
+        .lightbox .info-panel {
+            margin-top: 20px;
+            background: rgba(255,255,255,0.1);
+            padding: 15px 30px;
+            border-radius: 10px;
+            text-align: center;
+            font-size: 1.1rem;
+        }
+        .prompt-section {
+            margin-top: 50px;
+            background: rgba(255,255,255,0.05);
+            padding: 25px;
+            border-radius: 15px;
+            max-width: 900px;
+            margin-left: auto;
+            margin-right: auto;
+            border: 1px solid rgba(255,200,100,0.1);
+        }
+        .prompt-section h3 {
+            color: #ffd700;
+            margin-bottom: 12px;
+        }
+        .prompt-section p { line-height: 1.7; font-size: 0.9rem; }
+        .tag {
+            display: inline-block;
+            background: linear-gradient(135deg, rgba(255, 200, 100, 0.3), rgba(255, 180, 80, 0.3));
+            padding: 5px 14px;
+            border-radius: 20px;
+            margin: 4px;
+            font-size: 0.85rem;
+        }
+    </style>
+</head>
+<body>
+    <h1>Havanese Puppy</h1>
+    <div class="info">
+        <p><strong>Style:</strong> Real (Photorealistic)</p>
+        <p><strong>Model:</strong> juggernautXL_ragnarokBy.safetensors</p>
+        <p><strong>Generated:</strong> 2026-01-01</p>
+        <p><strong>Images:</strong> 4</p>
+        <p class="path">C:\MYCLAUDE_PROJECT\9_My_Plugins\OUTPUT\2026-01-01-comfyui-havanese\</p>
+    </div>
+
+    <div class="gallery">
+        <div class="gallery-item" onclick="openLightbox(0)">
+            <img src="havanese_01.png" alt="Havanese 01">
+            <div class="caption">havanese_01.png</div>
+        </div>
+        <div class="gallery-item" onclick="openLightbox(1)">
+            <img src="havanese_02.png" alt="Havanese 02">
+            <div class="caption">havanese_02.png</div>
+        </div>
+        <div class="gallery-item" onclick="openLightbox(2)">
+            <img src="havanese_03.png" alt="Havanese 03">
+            <div class="caption">havanese_03.png</div>
+        </div>
+        <div class="gallery-item" onclick="openLightbox(3)">
+            <img src="havanese_04.png" alt="Havanese 04">
+            <div class="caption">havanese_04.png</div>
+        </div>
+    </div>
+
+    <div class="prompt-section">
+        <h3>Prompt</h3>
+        <p>masterpiece, best quality, photorealistic, RAW photo, 8k uhd, dslr, natural lighting, bokeh, shallow depth of field, 85mm f/1.4, golden hour lighting, warm sunlight, soft shadows, cinematic lighting, dramatic lighting, film grain, adorable female Havanese puppy running and playing in sunny grass field, fluffy white and cream fur flowing in the wind, happy expression, tongue out, dynamic action shot, professional pet photography, Canon EOS R5, 85mm lens, ultra detailed</p>
+        <h3 style="margin-top: 20px;">Tags</h3>
+        <span class="tag">bokeh</span>
+        <span class="tag">golden_hour</span>
+        <span class="tag">cinematic</span>
+        <h3 style="margin-top: 20px;">Negative</h3>
+        <p style="opacity: 0.6;">ugly, deformed, blurry, low quality, cartoon, anime, illustration, painting, drawing, 3d render, bad anatomy, text, watermark, extra legs, extra paws</p>
+    </div>
+
+    <div class="lightbox" id="lightbox">
+        <span class="close" onclick="closeLightbox()">&times;</span>
+        <span class="nav prev" onclick="prevImage()">&#10094;</span>
+        <span class="nav next" onclick="nextImage()">&#10095;</span>
+        <img id="lightbox-img" src="" alt="">
+        <div class="info-panel" id="lightbox-info"></div>
+    </div>
+
+    <script>
+        const images = [
+            {src: 'havanese_01.png', name: 'Havanese 01'},
+            {src: 'havanese_02.png', name: 'Havanese 02'},
+            {src: 'havanese_03.png', name: 'Havanese 03'},
+            {src: 'havanese_04.png', name: 'Havanese 04'}
+        ];
+        let currentIndex = 0;
+
+        function openLightbox(index) {
+            currentIndex = index;
+            updateLightbox();
+            document.getElementById('lightbox').classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeLightbox() {
+            document.getElementById('lightbox').classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+
+        function updateLightbox() {
+            const img = images[currentIndex];
+            document.getElementById('lightbox-img').src = img.src;
+            document.getElementById('lightbox-info').textContent = img.name + ' (' + (currentIndex + 1) + '/' + images.length + ')';
+        }
+
+        function prevImage() {
+            currentIndex = (currentIndex - 1 + images.length) % images.length;
+            updateLightbox();
+        }
+
+        function nextImage() {
+            currentIndex = (currentIndex + 1) % images.length;
+            updateLightbox();
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (!document.getElementById('lightbox').classList.contains('active')) return;
+            if (e.key === 'Escape') closeLightbox();
+            if (e.key === 'ArrowLeft') prevImage();
+            if (e.key === 'ArrowRight') nextImage();
+        });
+
+        document.getElementById('lightbox').addEventListener('click', (e) => {
+            if (e.target.id === 'lightbox') closeLightbox();
+        });
+    </script>
+</body>
+</html>
